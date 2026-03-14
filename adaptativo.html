@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Energético Adaptativo</title>
+    <style>
+        /* ESTILOS BASE */
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #121212; color: white; }
+        .header { background: #1f1f1f; padding: 20px; text-align: center; border-bottom: 3px solid #00ff88; }
+        .container { padding: 20px; }
+        
+        /* DISEÑO PARA ESCRITORIO (PC) - 3 Columnas fijas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 300px 300px 300px; /* Anchos fijos */
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1f1f1f;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .btn-action {
+            background: #00ff88;
+            color: #121212;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- PUNTOS DE QUIEBRE (ADAPTATIVO) --- */
+
+        /* TABLET (Menos de 1024px): Cambia a 2 columnas fijas */
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: 350px 350px;
+            }
+            .header h1 { color: #00e5ff; } /* Cambio de color para notar el salto */
+        }
+
+        /* MÓVIL (Menos de 700px): Cambia a 1 columna completa */
+        @media (max-width: 700px) {
+            .grid-container {
+                grid-template-columns: 90%;
+            }
+            .header h1 { color: #ff0077; } /* Cambio de color para notar el salto */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Panel Energético v2.0</h1>
+        <p>Prueba encogiendo el navegador para ver el salto adaptativo</p>
+    </div>
+
+    <div class="container">
+        <div class="grid-container">
+            <div class="card">
+                <h2>Solar</h2>
+                <p>Estado: Activo</p>
+                <button class="btn-action" onclick="mostrarInfo('Solar')">Analizar</button>
+            </div>
+            <div class="card">
+                <h2>Eólica</h2>
+                <p>Estado: Standby</p>
+                <button class="btn-action" onclick="mostrarInfo('Eólica')">Analizar</button>
+            </div>
+            <div class="card">
+                <h2>Batería</h2>
+                <p>Estado: 85%</p>
+                <button class="btn-action" onclick="mostrarInfo('Batería')">Analizar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarInfo(tipo) {
+            alert("Accediendo a la base de datos de Energía " + tipo + "...");
+        }
+    </script>
+</body>
+</html>
